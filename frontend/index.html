@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Portfolio</title>
+
+    <!-- Connect CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js"></script>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">MyPortfolio<span>.</span></h2>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <p class="welcome">WELCOME TO MY PORTFOLIO</p>
+
+            <h1>Hello, I'm <span>LEKHA SHRI KAVI</span></h1>
+
+            <h2>Aspiring Data Scientist</h2>
+
+            <p>
+                I am a passionate student interested in programming,
+                data science, technology and software development.
+                I love learning new technologies and building creative projects.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#projects" class="btn">View Projects</a>
+                <a href="#contact" class="btn btn-outline">Contact Me</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <h2 class="section-title">About <span>Me</span></h2>
+
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Who am I?</h3>
+
+                <p>
+                    I am an engineering student passionate about technology,
+                    programming and data science. I am continuously improving
+                    my technical skills and exploring new opportunities
+                    to gain practical experience.
+                </p>
+
+                <p>
+                    My goal is to develop innovative solutions,
+                    create meaningful projects and build a career
+                    in the technology industry.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section">
+        <h2 class="section-title">My <span>Skills</span></h2>
+
+        <div class="skills-container">
+            <div class="skill-card">
+                <h3>Python</h3>
+                <p>Programming fundamentals and logic</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Java</h3>
+                <p>Object-oriented programming</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>C</h3>
+                <p>Basic programming and problem solving</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>HTML</h3>
+                <p>Web page structure</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>CSS</h3>
+                <p>Web design and styling</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>JavaScript</h3>
+                <p>Web interactions and logic</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+        <h2 class="section-title">My <span>Projects</span></h2>
+
+        <div id="project-container" class="projects-container">
+
+            <!-- Projects will be loaded from the backend later -->
+
+            <div class="project-card">
+                <h3>Simple Calculator</h3>
+                <p>
+                    A simple calculator application developed
+                    to perform basic mathematical operations.
+                </p>
+                <span>HTML | CSS | JavaScript</span>
+            </div>
+
+            <div class="project-card">
+                <h3>Portfolio Website</h3>
+                <p>
+                    A personal website designed to showcase my skills,
+                    projects and achievements.
+                </p>
+                <span>HTML | CSS | JavaScript</span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <h2 class="section-title">Contact <span>Me</span></h2>
+
+        <div class="contact-container">
+            <p>I'd love to connect with you!</p>
+
+            <form id="contact-form">
+
+                <input type="text" id="name"
+                       placeholder="Your Name" required>
+
+                <input type="email" id="email"
+                       placeholder="Your Email" required>
+
+                <textarea id="message"
+                          placeholder="Your Message"
+                          rows="5" required></textarea>
+
+                <button type="submit" class="btn">Send Message</button>
+
+            </form>
+
+            <p id="form-status"></p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 My Portfolio | Designed & Developed by Me</p>
+    </footer>
+
+    <!-- Connect JavaScript -->
+    <script src="js/script.js"></script>
+
+</body>
+</html>
