@@ -2,6 +2,7 @@
 const mongoose = require("mongoose");
 
 const MONGO_URI = process.env.MONGO_URI;
+console.log("MongoDB URI exists:", !!MONGO_URI);
 
 const contactSchema = new mongoose.Schema({
     name: { type: String, required: true },
