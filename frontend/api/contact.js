@@ -44,7 +44,7 @@ module.exports = async (req, res) => {
         });
 
     } catch (error) {
-        console.error("Contact API Error:", error.message);
+        console.error("Contact API Error:", error);
 
         return res.status(500).json({
             success: false,
