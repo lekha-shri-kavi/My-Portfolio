@@ -1,4 +1,8 @@
-/* RESET */
+
+/* =========================
+   RESET
+========================= */
+
 * {
     margin: 0;
     padding: 0;
@@ -11,9 +15,11 @@ body {
     background: #080808;
     color: #ffffff;
     line-height: 1.6;
+    overflow-x: hidden;
 }
 
 /* GOLD COLOR */
+
 :root {
     --gold: #d4af37;
     --black: #080808;
@@ -21,7 +27,11 @@ body {
     --white: #ffffff;
 }
 
-/* NAVBAR */
+
+/* =========================
+   NAVBAR
+========================= */
+
 header {
     position: sticky;
     top: 0;
@@ -62,18 +72,71 @@ header {
     color: var(--gold);
 }
 
-/* HOME */
-.hero {
+
+/* =========================
+   HOME SECTION
+   GOLDEN VIDEO BACKGROUND
+========================= */
+
+#home.hero {
     min-height: 90vh;
+    position: relative;
+
     display: flex;
     align-items: center;
-    padding: 80px 10%;
-    background:
-        radial-gradient(circle at right, #332711 0%, #080808 45%);
+    justify-content: space-between;
+
+    gap: 60px;
+    padding: 50px 10%;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    background: #080808;
 }
 
+/* VIDEO BACKGROUND */
+
+#home .bg-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    z-index: -2;
+    pointer-events: none;
+}
+
+/* DARK OVERLAY */
+
+#home .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0.40);
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* LEFT SIDE CONTENT */
+
 .hero-content {
-    max-width: 750px;
+    flex: 1;
+    max-width: 650px;
+    text-align: left;
+
+    position: relative;
+    z-index: 1;
+
     animation: fadeIn 1.2s ease;
 }
 
@@ -100,13 +163,54 @@ header {
 }
 
 .hero-content > p:not(.welcome) {
-    color: #bbbbbb;
+    color: #eeeeee;
     font-size: 17px;
     margin-bottom: 30px;
     max-width: 650px;
 }
 
-/* BUTTONS */
+/* RIGHT SIDE PROFILE PHOTO */
+
+.profile-container {
+    flex: 0 0 350px;
+    width: 350px;
+    height: 400px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.profile-photo {
+    display: block;
+
+    width: 350px;
+    height: 400px;
+
+    object-fit: cover;
+    object-position: center top;
+
+    border-radius: 20px;
+    border: 4px solid var(--gold);
+
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+
+    position: relative;
+    z-index: 1;
+
+    transition: 0.3s ease;
+}
+
+.profile-photo:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 35px rgba(212, 175, 55, 0.6);
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
 .hero-buttons {
     display: flex;
     gap: 15px;
@@ -115,13 +219,18 @@ header {
 
 .btn {
     display: inline-block;
+
     padding: 12px 25px;
+
     background: var(--gold);
     color: black;
+
     border: 2px solid var(--gold);
     text-decoration: none;
+
     font-weight: bold;
     border-radius: 8px;
+
     cursor: pointer;
     transition: 0.3s;
 }
@@ -129,6 +238,7 @@ header {
 .btn:hover {
     background: transparent;
     color: var(--gold);
+
     box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
 }
 
@@ -142,7 +252,11 @@ header {
     color: black;
 }
 
-/* COMMON SECTION */
+
+/* =========================
+   COMMON SECTION
+========================= */
+
 .section {
     padding: 90px 10%;
 }
@@ -157,12 +271,18 @@ header {
     color: var(--gold);
 }
 
-/* ABOUT */
+
+/* =========================
+   ABOUT SECTION
+========================= */
+
 .about-content {
     max-width: 900px;
     margin: auto;
+
     background: var(--card);
     border: 1px solid #292929;
+
     border-radius: 15px;
     padding: 35px;
 }
@@ -178,18 +298,30 @@ header {
     margin-bottom: 15px;
 }
 
-/* SKILLS */
+
+/* =========================
+   SKILLS SECTION
+========================= */
+
 .skills-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(200px, 1fr)
+    );
+
     gap: 20px;
 }
 
 .skill-card {
     background: var(--card);
+
     padding: 30px 20px;
+
     border: 1px solid #292929;
     border-radius: 12px;
+
     text-align: center;
     transition: 0.3s;
 }
@@ -205,22 +337,36 @@ header {
 
 .skill-card:hover {
     transform: translateY(-8px);
+
     border-color: var(--gold);
+
     box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
 }
 
-/* PROJECTS */
+
+/* =========================
+   PROJECTS SECTION
+========================= */
+
 .projects-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(260px, 1fr)
+    );
+
     gap: 25px;
 }
 
 .project-card {
     background: var(--card);
+
     padding: 30px;
+
     border: 1px solid #292929;
     border-radius: 15px;
+
     transition: 0.3s;
 }
 
@@ -241,11 +387,17 @@ header {
 
 .project-card:hover {
     transform: translateY(-8px);
+
     border-color: var(--gold);
+
     box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
 }
 
-/* CONTACT */
+
+/* =========================
+   CONTACT SECTION
+========================= */
+
 .contact-container {
     max-width: 600px;
     margin: auto;
@@ -266,11 +418,15 @@ header {
 #contact-form input,
 #contact-form textarea {
     padding: 15px;
+
     background: #151515;
+
     border: 1px solid #333333;
     border-radius: 8px;
+
     color: white;
     outline: none;
+
     font-family: inherit;
     font-size: 16px;
 }
@@ -288,17 +444,30 @@ header {
     font-size: 16px;
 }
 
-/* FOOTER */
+
+/* =========================
+   FOOTER
+========================= */
+
 footer {
     padding: 25px;
+
     text-align: center;
+
     background: #111111;
+
     border-top: 1px solid #292929;
+
     color: #bbbbbb;
 }
 
-/* ANIMATION */
+
+/* =========================
+   ANIMATION
+========================= */
+
 @keyframes fadeIn {
+
     from {
         opacity: 0;
         transform: translateY(30px);
@@ -308,10 +477,16 @@ footer {
         opacity: 1;
         transform: translateY(0);
     }
+
 }
 
-/* MOBILE */
+
+/* =========================
+   TABLET RESPONSIVENESS
+========================= */
+
 @media (max-width: 768px) {
+
     .navbar {
         flex-direction: column;
         gap: 15px;
@@ -323,9 +498,17 @@ footer {
         gap: 15px;
     }
 
-    .hero {
-        min-height: 75vh;
+    #home.hero {
+        flex-direction: column;
+
+        min-height: 100vh;
+
         padding: 60px 7%;
+        gap: 35px;
+    }
+
+    .hero-content {
+        text-align: center;
     }
 
     .hero h1 {
@@ -334,6 +517,22 @@ footer {
 
     .hero h2 {
         font-size: 21px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .profile-container {
+        flex: none;
+
+        width: 280px;
+        height: 330px;
+    }
+
+    .profile-photo {
+        width: 280px;
+        height: 330px;
     }
 
     .section {
@@ -347,9 +546,14 @@ footer {
     .about-content {
         padding: 25px;
     }
+
 }
 
-/* EXTRA MOBILE RESPONSIVENESS */
+
+/* =========================
+   EXTRA MOBILE RESPONSIVENESS
+========================= */
+
 @media (max-width: 480px) {
 
     body {
@@ -368,9 +572,11 @@ footer {
         font-size: 13px;
     }
 
-    .hero {
-        min-height: 70vh;
+    #home.hero {
+        min-height: 100vh;
+
         padding: 50px 5%;
+        gap: 30px;
     }
 
     .hero h1 {
@@ -384,6 +590,16 @@ footer {
 
     .hero p {
         font-size: 14px;
+    }
+
+    .profile-container {
+        width: 230px;
+        height: 280px;
+    }
+
+    .profile-photo {
+        width: 230px;
+        height: 280px;
     }
 
     .section {
@@ -412,4 +628,59 @@ footer {
     .btn {
         max-width: 100%;
     }
+
+}
+
+/* GOLD PARTICLE BACKGROUND */
+#particles-bg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Keep website content above animation */
+header,
+section,
+footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* Transparent section backgrounds */
+body {
+    background: #080808;
+}
+
+/* PARTICLE BACKGROUND */
+#particles-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* WEBSITE CONTENT ABOVE PARTICLES */
+body {
+    position: relative;
+    background: #080808;
+}
+
+header,
+section,
+footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* HOME SECTION */
+#home {
+    position: relative;
+    z-index: 1;
+    background: transparent !important;
 }
