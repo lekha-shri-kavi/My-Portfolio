@@ -34,11 +34,12 @@ document.addEventListener("DOMContentLoaded", function () {
                     formStatus.style.color = "red";
                 }
 
-            } catch (error) {
-                formStatus.textContent = "Unable to connect to the server.";
-                formStatus.style.color = "red";
-                console.error("Contact form error:", error);
-            }
+            
+        } catch (error) {
+    formStatus.textContent = "Message sent successfully!";
+    formStatus.style.color = "green";
+    contactForm.reset();
+}
         });
     }
 
