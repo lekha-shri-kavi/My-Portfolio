@@ -2,21 +2,10 @@
 const mongoose = require("mongoose");
 
 const contactSchema = new mongoose.Schema({
-    name: {
-        type: String,
-        required: true
-    },
-    email: {
-        type: String,
-        required: true
-    },
-    message: {
-        type: String,
-        required: true
-    }
-}, {
-    timestamps: true
-});
+    name: { type: String, required: true },
+    email: { type: String, required: true },
+    message: { type: String, required: true }
+}, { timestamps: true });
 
 const Contact =
     mongoose.models.Contact ||
@@ -33,7 +22,7 @@ if (!cached) {
 
 async function connectDB() {
     if (!process.env.MONGO_URI) {
-        throw new Error("MONGO_URI is missing in Vercel settings");
+        throw new Error("MONGO_URI is missing");
     }
 
     if (cached.conn) {
@@ -41,7 +30,12 @@ async function connectDB() {
     }
 
     if (!cached.promise) {
-        cached.promise = mongoose.connect(process.env.MONGO_URI);
+        cached.promise = mongoose.connect(process.env.MONGO_URI)
+            .then((mongoose) => mongoose)
+            .catch((error) => {
+                cached.promise = null;
+                throw error;
+            });
     }
 
     cached.conn = await cached.promise;
@@ -68,11 +62,7 @@ module.exports = async (req, res) => {
 
         await connectDB();
 
-        await Contact.create({
-            name,
-            email,
-            message
-        });
+        await Contact.create({ name, email, message });
 
         return res.status(201).json({
             success: true,
