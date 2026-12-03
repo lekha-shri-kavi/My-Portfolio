@@ -1,18 +1,52 @@
 
 const mongoose = require("mongoose");
 
-const MONGO_URI = process.env.MONGO_URI;
-console.log("MongoDB URI exists:", !!MONGO_URI);
-
 const contactSchema = new mongoose.Schema({
-    name: { type: String, required: true },
-    email: { type: String, required: true },
-    message: { type: String, required: true }
-}, { timestamps: true });
+    name: {
+        type: String,
+        required: true
+    },
+    email: {
+        type: String,
+        required: true
+    },
+    message: {
+        type: String,
+        required: true
+    }
+}, {
+    timestamps: true
+});
 
 const Contact =
     mongoose.models.Contact ||
     mongoose.model("Contact", contactSchema);
+
+let cached = global.mongoose;
+
+if (!cached) {
+    cached = global.mongoose = {
+        conn: null,
+        promise: null
+    };
+}
+
+async function connectDB() {
+    if (!process.env.MONGO_URI) {
+        throw new Error("MONGO_URI is missing in Vercel settings");
+    }
+
+    if (cached.conn) {
+        return cached.conn;
+    }
+
+    if (!cached.promise) {
+        cached.promise = mongoose.connect(process.env.MONGO_URI);
+    }
+
+    cached.conn = await cached.promise;
+    return cached.conn;
+}
 
 module.exports = async (req, res) => {
     if (req.method !== "POST") {
@@ -23,11 +57,7 @@ module.exports = async (req, res) => {
     }
 
     try {
-        if (mongoose.connection.readyState !== 1) {
-            await mongoose.connect(MONGO_URI);
-        }
-
-        const { name, email, message } = req.body;
+        const { name, email, message } = req.body || {};
 
         if (!name || !email || !message) {
             return res.status(400).json({
@@ -36,7 +66,13 @@ module.exports = async (req, res) => {
             });
         }
 
-        await Contact.create({ name, email, message });
+        await connectDB();
+
+        await Contact.create({
+            name,
+            email,
+            message
+        });
 
         return res.status(201).json({
             success: true,
