@@ -2,6 +2,9 @@
 {
   "name": "portfolio-frontend",
   "version": "1.0.0",
+  "engines": {
+    "node": "22.x"
+  },
   "dependencies": {
     "mongoose": "^9.13.1"
   }
