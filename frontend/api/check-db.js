@@ -2,35 +2,30 @@
 const mongoose = require("mongoose");
 
 module.exports = async (req, res) => {
-    const uri = process.env.MONGO_URI;
-
-    if (!uri) {
-        return res.status(500).json({
-            connection: "failed",
-            reason: "MONGO_URI is missing"
-        });
-    }
-
     try {
-        await mongoose.connect(uri, {
-            serverSelectionTimeoutMS: 10000
+        await mongoose.connect(process.env.MONGO_URI, {
+            serverSelectionTimeoutMS: 15000
         });
 
         return res.status(200).json({
             connection: "success",
-            message: "MongoDB Atlas connected successfully!"
+            message: "MongoDB Atlas connected!"
         });
 
     } catch (error) {
-        console.error("Database test error:", error);
+        const servers = error.reason?.servers;
 
         return res.status(500).json({
             connection: "failed",
             errorName: error.name,
-            errorMessage: error.message.replace(
-                /mongodb(\+srv)?:\/\/[^@\s]+@/gi,
-                "mongodb$1://***@"
-            )
+            details: servers
+                ? Array.from(servers.entries()).map(([address, server]) => ({
+                    address,
+                    errorName: server.error?.name,
+                    errorMessage: server.error?.message,
+                    errorCode: server.error?.code
+                }))
+                : error.message
         });
 
     } finally {
