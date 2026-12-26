@@ -684,3 +684,61 @@ footer {
     z-index: 1;
     background: transparent !important;
 }
+
+/* Education and Profile Sections */
+
+.education-container,
+.profiles-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.education-card,
+.profile-card {
+    background: #1a1a1a;
+    border: 1px solid #d4af37;
+    border-radius: 12px;
+    padding: 30px;
+    width: 320px;
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+.education-card:hover,
+.profile-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 5px 20px rgba(212, 175, 55, 0.2);
+}
+
+.education-card h3,
+.profile-card h3 {
+    color: #d4af37;
+    margin-bottom: 15px;
+}
+
+.education-card h4 {
+    color: white;
+    margin-bottom: 15px;
+}
+
+.education-card p,
+.profile-card p {
+    color: #ccc;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.profile-card a {
+    display: inline-block;
+    color: #d4af37;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.profile-card a:hover {
+    text-decoration: underline;
+}

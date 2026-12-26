@@ -5,18 +5,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Portfolio - LEKHA SHRI KAVI</title>
 
-    <title>My Personal Portfolio</title>
-
-    <!-- Connect CSS -->
     <link rel="stylesheet" href="css/style.css">
-
 </head>
 
 <body>
+
+    <!-- Background Animation -->
     <canvas id="particles-bg"></canvas>
 
-    <!-- Navigation Bar -->
+    <!-- Navigation -->
     <header>
         <nav class="navbar">
 
@@ -25,56 +24,65 @@
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#about">About</a></li>
+                <li><a href="#education">Education</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="#profiles">Profiles</a></li>
+
+                <li>
+                    <a href="https://github.com/lekha-shri-kavi"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        GitHub
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://www.linkedin.com/in/lekha-shri-kavi-v/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        LinkedIn
+                    </a>
+                </li>
             </ul>
 
         </nav>
     </header>
 
 
-    
+    <!-- Home Section -->
+    <section id="home" class="hero">
 
-<!-- Home Section with Animated Video Background -->
-<section id="home" class="hero">
+        <div class="overlay"></div>
 
-    
-    <!-- Dark Overlay -->
-    <div class="overlay"></div>
+        <div class="hero-content">
 
-    <!-- Portfolio Content -->
-    <div class="hero-content">
+            <p class="welcome">WELCOME TO MY PORTFOLIO</p>
 
-        <p class="welcome">WELCOME TO MY PORTFOLIO</p>
+            <h1>Hello, I'm <span>LEKHA SHRI KAVI</span></h1>
 
-        <h1>Hello, I'm <span>LEKHA SHRI KAVI</span></h1>
+            <h2>Aspiring Data Scientist</h2>
 
-        <h2>Aspiring Data Scientist</h2>
+            <p>
+                I am a passionate student interested in programming,
+                data science, technology and software development.
+                I love learning new technologies and building creative projects.
+            </p>
 
-        <p>
-            I am a passionate student interested in programming,
-            data science, technology and software development.
-            I love learning new technologies and building creative projects.
-        </p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn">View Projects</a>
+            </div>
 
-        <div class="hero-buttons">
-            <a href="#projects" class="btn">View Projects</a>
-            <a href="#contact" class="btn btn-outline">Contact Me</a>
         </div>
 
-    </div>
+        <img src="images/profile.jpg"
+             alt="Lekha Shri Kavi Profile Photo"
+             class="profile-photo">
 
-    <!-- Profile Photo -->
-    <img src="images/profile.jpg"
-         alt="Lekha Shri Kavi Profile Photo"
-         class="profile-photo">
-
-</section>
+    </section>
 
 
-
-     <!-- About Section -->
+    <!-- About Section -->
     <section id="about" class="section">
 
         <h2 class="section-title">About <span>Me</span></h2>
@@ -122,7 +130,43 @@
 
     </section>
 
-    
+
+    <!-- Education Section -->
+    <section id="education" class="section">
+
+        <h2 class="section-title">My <span>Education</span></h2>
+
+        <div class="education-container">
+
+            <div class="education-card">
+
+                <h3>Bachelor of Engineering (B.E.)</h3>
+
+                <h4>Computer Science</h4>
+
+                <p>
+                    <strong>College:</strong>
+                    V.S.B College of Engineering and Technical Campus
+                </p>
+
+                <p>
+                    <strong>Year:</strong> 2nd Year
+                </p>
+
+                <p>
+                    <strong>Duration:</strong> 2025 - 2029
+                </p>
+
+                <p>
+                    <strong>Status:</strong> Currently Pursuing
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
 
     <!-- Skills Section -->
     <section id="skills" class="section">
@@ -173,70 +217,248 @@
 
         <div id="project-container" class="projects-container">
 
+
+            <!-- Project 1 -->
             <div class="project-card">
 
-                <h3>Simple Calculator</h3>
+                <h3>ShopEase - E-Commerce App</h3>
 
                 <p>
-                    A simple calculator application developed
-                    to perform basic mathematical operations.
+                    A full-stack e-commerce application featuring
+                    user authentication, product management,
+                    shopping cart and order functionality.
                 </p>
 
-                <span>HTML | CSS | JavaScript</span>
+                <span>
+                    HTML | CSS | JavaScript | Node.js | MongoDB
+                </span>
+
+                <p>
+                    <a href="https://github.com/lekha-shri-kavi/E-Commerce-App"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View GitHub Project →
+                    </a>
+                </p>
 
             </div>
 
+
+            <!-- Project 2 -->
             <div class="project-card">
 
-                <h3>Portfolio Website</h3>
+                <h3>LearnMate AI</h3>
 
                 <p>
-                    A personal website designed to showcase my skills,
-                    projects and achievements.
+                    An AI-powered personal study assistant that
+                    generates detailed explanations, short notes
+                    and quizzes for students.
                 </p>
 
-                <span>HTML | CSS | JavaScript</span>
+                <span>
+                    Python | Streamlit | Google Gemini AI
+                </span>
+
+                <p>
+                    <a href="https://github.com/lekha-shri-kavi/LearnMate-AI"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View GitHub Project →
+                    </a>
+                </p>
+
+                <p>
+                    <a href="https://learnmate-ai-kavi.streamlit.app/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Live Demo →
+                    </a>
+                </p>
 
             </div>
+
+
+            <!-- Project 3 -->
+            <div class="project-card">
+
+                <h3>Task Management App</h3>
+
+                <p>
+                    A full-stack task management application
+                    with user registration, login and task
+                    management functionality.
+                </p>
+
+                <span>
+                    HTML | CSS | JavaScript | Node.js | MongoDB
+                </span>
+
+                <p>
+                    <a href="https://github.com/lekha-shri-kavi/Task-Management-App"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View GitHub Project →
+                    </a>
+                </p>
+
+            </div>
+
+
+            <!-- Project 4 -->
+            <div class="project-card">
+
+                <h3>Personal Portfolio Website</h3>
+
+                <p>
+                    A personal portfolio website designed to
+                    showcase my technical skills, projects,
+                    achievements and professional profile.
+                </p>
+
+                <span>
+                    HTML | CSS | JavaScript
+                </span>
+
+                <p>
+                    <a href="https://github.com/lekha-shri-kavi/My-Portfolio"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View GitHub Project →
+                    </a>
+                </p>
+
+                <p>
+                    <a href="https://my-portfolio-frontend-steel.vercel.app"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Visit Live Portfolio →
+                    </a>
+                </p>
+
+            </div>
+
+
+            <!-- Project 5 -->
+            <div class="project-card">
+
+                <h3>Introduction to AI and Python</h3>
+
+                <p>
+                    A learning repository containing Python
+                    programming exercises and Artificial
+                    Intelligence concepts.
+                </p>
+
+                <span>
+                    Python | Artificial Intelligence
+                </span>
+
+                <p>
+                    <a href="https://github.com/lekha-shri-kavi/Introduction-to-AI-and-Python"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View GitHub Project →
+                    </a>
+                </p>
+
+            </div>
+
+
+            <!-- Project 6 -->
+            <div class="project-card">
+
+                <h3>Simple Python Calculator</h3>
+
+                <p>
+                    A beginner-friendly calculator application
+                    developed using Python to perform basic
+                    mathematical operations.
+                </p>
+
+                <span>
+                    Python
+                </span>
+
+                <p>
+                    <a href="https://github.com/lekha-shri-kavi/simple-calculator--using-python"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View GitHub Project →
+                    </a>
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- GitHub Profile Button -->
+        <div style="text-align:center; margin-top:35px;">
+
+            <a href="https://github.com/lekha-shri-kavi"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn">
+
+                Explore My GitHub Profile →
+
+            </a>
 
         </div>
 
     </section>
 
 
-    <!-- Contact Section -->
-    <section id="contact" class="section">
+    <!-- Professional Profiles Section -->
+    <section id="profiles" class="section">
 
-        <h2 class="section-title">Contact <span>Me</span></h2>
+        <h2 class="section-title">My <span>Profiles</span></h2>
 
-        <div class="contact-container">
+        <div class="profiles-container">
 
-            <p>I'd love to connect with you!</p>
 
-            <form id="contact-form">
+            <!-- GitHub Profile -->
+            <div class="profile-card">
 
-                <input type="text"
-                       id="name"
-                       placeholder="Your Name"
-                       required>
+                <h3>GitHub</h3>
 
-                <input type="email"
-                       id="email"
-                       placeholder="Your Email"
-                       required>
+                <p>
+                    Explore my coding projects, repositories
+                    and development journey.
+                </p>
 
-                <textarea id="message"
-                          placeholder="Your Message"
-                          rows="5"
-                          required></textarea>
+                <a href="https://github.com/lekha-shri-kavi"
+                   target="_blank"
+                   rel="noopener noreferrer">
 
-                <button type="submit" class="btn">
-                    Send Message
-                </button>
+                    Visit My GitHub →
 
-            </form>
+                </a>
 
-            <p id="form-status"></p>
+            </div>
+
+
+            <!-- LinkedIn Profile -->
+            <div class="profile-card">
+
+                <h3>LinkedIn</h3>
+
+                <p>
+                    Connect with me and explore my professional
+                    journey, skills and achievements.
+                </p>
+
+                <a href="https://www.linkedin.com/in/lekha-shri-kavi-v/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Visit My LinkedIn →
+
+                </a>
+
+            </div>
+
 
         </div>
 
@@ -246,12 +468,15 @@
     <!-- Footer -->
     <footer>
 
-        <p>&copy; 2026 My Portfolio | Designed & Developed by Me</p>
+        <p>
+            © 2026 My Portfolio |
+            Designed & Developed by LEKHA SHRI KAVI
+        </p>
 
     </footer>
 
 
-    <!-- Connect JavaScript -->
+    <!-- JavaScript -->
     <script src="js/script.js"></script>
 
 </body>
